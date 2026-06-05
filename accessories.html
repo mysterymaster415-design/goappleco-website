@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessories | GoAppleCo · Chinatown, San Francisco</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1e293b; background: #ffffff; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ── NAV ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 64px; display: flex; align-items: center;
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    #navbar.scrolled { border-bottom-color: #e2e8f0; box-shadow: 0 2px 24px rgba(0,0,0,.08); }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.2rem; color: #1e293b; letter-spacing: -.02em;
+    }
+    .nav-logo-mark {
+      width: 34px; height: 34px; border-radius: 8px; background: #f0fdfa;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .nav-logo .accent { color: #c8102e; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: .875rem; font-weight: 500; color: #64748b;
+      position: relative; transition: color .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px; background: #0d9488; transition: width .25s;
+    }
+    .nav-links a:hover { color: #1e293b; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.nav-active { color: #0d9488; font-weight: 700; }
+    .nav-links a.nav-active::after { width: 100%; }
+    .nav-cta {
+      background: #c8102e !important; color: #fff !important;
+      padding: 8px 18px; border-radius: 6px; font-weight: 700 !important;
+      transition: background .2s, transform .15s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: #a00d24 !important; transform: translateY(-1px); }
+    .nav-acc {
+      background: linear-gradient(145deg, #14b8a6 0%, #0d9488 100%) !important;
+      color: #fff !important;
+      padding: 7px 16px !important; border-radius: 8px !important;
+      font-weight: 700 !important; border: none !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.28),
+        0 0 10px rgba(13,148,136,0.45),
+        0 3px 8px rgba(13,148,136,0.30),
+        0 1px 3px rgba(0,0,0,0.18) !important;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.18) !important;
+      transition: transform .18s, box-shadow .18s, background .18s !important;
+    }
+    .nav-acc::after { display: none !important; }
+    .nav-acc:hover {
+      background: linear-gradient(145deg, #2dd4bf 0%, #0f9a8e 100%) !important;
+      color: #fff !important;
+      transform: translateY(-2px) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.32),
+        0 0 18px rgba(13,148,136,0.65),
+        0 6px 16px rgba(13,148,136,0.35),
+        0 2px 4px rgba(0,0,0,0.15) !important;
+    }
+    .nav-acc:active {
+      transform: translateY(1px) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        0 0 6px rgba(13,148,136,0.30),
+        0 1px 3px rgba(0,0,0,0.15) !important;
+    }
+    .nav-acc.nav-active {
+      background: linear-gradient(145deg, #0f9a8e 0%, #0a7a6e 100%) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.20),
+        0 0 14px rgba(13,148,136,0.55),
+        0 3px 8px rgba(13,148,136,0.30),
+        0 1px 3px rgba(0,0,0,0.20) !important;
+    }
+    .nav-phone {
+      font-size: .82rem; font-weight: 700; color: #c8102e;
+      display: flex; align-items: center; gap: 5px; white-space: nowrap;
+      transition: color .2s;
+    }
+    .nav-phone:hover { color: #a00d24; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: #64748b; border-radius: 2px; transition: all .3s; }
+    #google_translate_element { position: absolute; left: -9999px; top: -9999px; }
+    .zh-btn {
+      font-size: 1.2rem; font-weight: 700; padding: 9px 21px; border-radius: 9px;
+      border: 2px solid #cbd5e1; background: transparent; color: #64748b;
+      cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .zh-btn:hover { background: #f1f5f9; color: #1e293b; border-color: #0d9488; }
+    .zh-btn.active { background: #c8102e; border-color: #c8102e; color: #fff; }
+    .zh-btn.active:hover { background: #a00d24; border-color: #a00d24; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .nav-phone { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute;
+        top: 64px; left: 0; right: 0; background: #ffffff;
+        padding: 16px 24px 24px; gap: 0;
+        border-bottom: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      }
+      .nav-links.open a { display: block; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 1rem; }
+      .nav-links.open li:last-child a { border-bottom: none; margin-top: 8px; text-align: center; padding: 12px; }
+    }
+
+    /* ── HERO ── */
+    #acc-hero {
+      position: relative;
+      width: 100%; height: 100vh; min-height: 520px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .acc-video-wrap { position: absolute; inset: 0; z-index: 0; }
+    .acc-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .acc-hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: rgba(255, 255, 255, 0.30);
+    }
+    .acc-hero-content {
+      position: relative; z-index: 2;
+      padding: 0 24px; max-width: 720px;
+    }
+    .acc-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(13,148,136,.10); border: 1px solid rgba(13,148,136,.28);
+      color: #ffffff; padding: 5px 16px; border-radius: 100px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 24px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .acc-hero-title {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800; color: #ffffff; line-height: 1.05;
+      letter-spacing: -.04em; margin-bottom: 22px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .acc-hero-title span { color: #ffffff; text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8); }
+    .acc-hero-sub {
+      font-size: clamp(.95rem, 2vw, 1.2rem); color: #ffffff;
+      max-width: 540px; margin: 0 auto; line-height: 1.75;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ── PRODUCT SECTION ── */
+    #products {
+      padding: 88px 24px 104px;
+      background: #ffffff;
+    }
+    .products-header {
+      text-align: center; margin-bottom: 64px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: #0d9488; margin-bottom: 12px;
+    }
+    .section-h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800; color: #0f172a; line-height: 1.18;
+      letter-spacing: -.025em; margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: .95rem; color: #64748b; max-width: 480px;
+      margin: 0 auto; line-height: 1.7;
+    }
+
+    /* ── GRID ── */
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── CARD ── */
+    .product-card {
+      flex: 0 0 370px;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #e8edf3;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.05), 0 0 0 0 rgba(13,148,136,0);
+      transition: transform .32s cubic-bezier(.22,1,.36,1),
+                  box-shadow .32s cubic-bezier(.22,1,.36,1),
+                  border-color .25s ease;
+      position: relative;
+      cursor: default;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #0d9488 0%, #14b8a6 100%);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .32s cubic-bezier(.22,1,.36,1);
+      z-index: 2;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 64px rgba(13,148,136,.10), 0 8px 24px rgba(0,0,0,.07);
+      border-color: #99f6e4;
+    }
+    .product-card:hover::before { transform: scaleX(1); }
+
+    /* ── CARD IMAGE ── */
+    .product-img-wrap {
+      aspect-ratio: 1;
+      background: linear-gradient(150deg, #f8fafc 0%, #f0f4f8 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow: hidden;
+      position: relative;
+    }
+    .product-img-wrap::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 40px;
+      background: linear-gradient(to bottom, transparent, rgba(248,250,252,.6));
+      pointer-events: none;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform .38s cubic-bezier(.22,1,.36,1);
+      position: relative; z-index: 1;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+    /* ── CARD BODY ── */
+    .product-body {
+      padding: 28px 28px 32px;
+    }
+    .product-name {
+      font-size: 1.1rem; font-weight: 800; color: #0f172a;
+      margin-bottom: 10px; letter-spacing: -.015em;
+    }
+    .product-desc {
+      font-size: .875rem; color: #64748b; line-height: 1.68;
+      margin-bottom: 22px; min-height: 48px;
+    }
+    .product-price {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      color: #0f766e;
+      font-size: .82rem; font-weight: 700;
+      padding: 7px 16px; border-radius: 100px;
+      letter-spacing: .01em;
+      transition: background .2s, border-color .2s;
+    }
+    .product-price::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #0d9488; flex-shrink: 0;
+    }
+    .product-card:hover .product-price {
+      background: #ccfbf1; border-color: #5eead4;
+    }
+
+    /* ── VISIT CTA ── */
+    #visit-cta {
+      background: linear-gradient(160deg, #f0fdfa 0%, #e8fdf8 50%, #f0fdfa 100%);
+      border-top: 1px solid #ccfbf1; border-bottom: 1px solid #ccfbf1;
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .visit-inner { max-width: 580px; margin: 0 auto; }
+    .visit-eyebrow {
+      display: inline-block; font-size: .68rem; font-weight: 700;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: #0d9488; margin-bottom: 16px;
+    }
+    .visit-h {
+      font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800;
+      color: #0f172a; margin-bottom: 14px; letter-spacing: -.025em; line-height: 1.18;
+    }
+    .visit-p {
+      font-size: .95rem; color: #64748b; line-height: 1.75; margin-bottom: 36px;
+    }
+    .btn-red {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #c8102e; color: #fff;
+      padding: 15px 36px; border-radius: 10px;
+      font-weight: 700; font-size: 1rem;
+      box-shadow: 0 4px 20px rgba(200,16,46,.28);
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-red:hover { background: #a00d24; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(200,16,46,.38); }
+    .visit-meta {
+      margin-top: 24px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .visit-meta span { font-size: .82rem; color: #94a3b8; }
+    .visit-meta strong { color: #64748b; font-weight: 600; }
+
+    /* ── CONTACT FOOTER ── */
+    #contact { background: #0f172a; padding: 64px 24px; border-top: none; }
+    .contact-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 48px; max-width: 1200px; margin: 0 auto;
+    }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-brand-name { font-size: 1.4rem; font-weight: 800; color: #f1f5f9; margin-bottom: 10px; }
+    .contact-brand-name .accent { color: #2dd4bf; }
+    .contact-tagline { font-size: .84rem; color: rgba(255,255,255,.4); line-height: 1.65; margin-bottom: 22px; max-width: 280px; }
+    .contact-phone { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 700; color: #2dd4bf; transition: color .2s; }
+    .contact-phone:hover { color: #5eead4; }
+    .col-title { font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.25); margin-bottom: 18px; }
+    .col-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .col-list li { font-size: .84rem; color: rgba(255,255,255,.55); display: flex; gap: 8px; }
+    .col-list li strong { color: rgba(255,255,255,.85); min-width: 64px; }
+
+    footer { background: #020617; padding: 20px 24px; text-align: center; font-size: .75rem; color: rgba(255,255,255,.2); border-top: 1px solid #1e293b; }
+
+    /* ── CALL FAB ── */
+    .call-fab {
+      position: fixed; bottom: 26px; right: 26px; z-index: 999;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #c8102e; display: flex; align-items: center;
+      justify-content: center; font-size: 1.35rem; color: #fff;
+      box-shadow: 0 4px 20px rgba(200,16,46,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .call-fab:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(200,16,46,.55); }
+    .call-fab::before, .call-fab::after {
+      content: ''; position: absolute; border-radius: 50%;
+      border: 2px solid rgba(200,16,46,.4);
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    .call-fab::before { width: 78px; height: 78px; animation-delay: 0s; }
+    .call-fab::after  { width: 98px; height: 98px; animation-delay: .5s; }
+    @keyframes pulse-ring {
+      0%   { opacity: 1; transform: scale(.75); }
+      100% { opacity: 0; transform: scale(1.2); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 740px) {
+      .product-card { flex: 0 0 calc(50% - 14px); min-width: 0; }
+    }
+    @media (max-width: 500px) {
+      .product-card { flex: 0 0 100%; max-width: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">📱</div>
+      GoApple<span class="accent">Co</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="accessories.html" class="nav-acc nav-active">Accessories</a></li>
+      <li><a href="index.html#features">Services</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#booking">Book</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="index.html#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+    <a href="tel:6289990229" class="nav-phone">📞 (628) 999-0229</a>
+    <div id="google_translate_element"></div>
+    <button id="zhBtn" class="zh-btn" onclick="triggerChinese()">中文</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="acc-hero">
+  <div class="acc-video-wrap">
+    <video id="heroVideo" autoplay muted playsinline>
+      <source src="accessories-hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="acc-hero-overlay"></div>
+  <div class="acc-hero-content">
+    <div class="acc-eyebrow">🛍️ In Store Now</div>
+    <h1 class="acc-hero-title">Acces<span>sories</span></h1>
+    <p class="acc-hero-sub">Everything you need to protect, charge, and carry your phone — all in store at our Chinatown location.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <span class="eyebrow">Browse In Store</span>
+    <h2 class="section-h2">Shop at GoAppleCo</h2>
+    <p class="section-sub">Hand-picked accessories available at our 913 Grant Ave location in SF Chinatown.</p>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- Phone Cases -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="cases.png" alt="Phone Cases" loading="lazy">
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">Phone Cases</h3>
+        <p class="product-desc">High quality cute, magnetic, leather, and clear cases for every style.</p>
+        <span class="product-price">Starting at $9.99</span>
+      </div>
+    </div>
+
+    <!-- Fast Charging Cables -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="cables.png" alt="Fast Charging Cables" loading="lazy">
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">Fast Charging Cables</h3>
+        <p class="product-desc">Braided nylon cables that charge your phone fast and last longer.</p>
+        <span class="product-price">Starting at $8.99</span>
+      </div>
+    </div>
+
+    <!-- Power Banks -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="powerbanks.png" alt="Power Banks" loading="lazy">
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">Power Banks</h3>
+        <p class="product-desc">High capacity portable chargers including magnetic wireless options.</p>
+        <span class="product-price">Starting at $24.99</span>
+      </div>
+    </div>
+
+    <!-- Phone Accessories -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="accessories.png" alt="Phone Accessories" loading="lazy">
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">Phone Accessories</h3>
+        <p class="product-desc">Pop sockets, lanyards, straps, and clips to keep your phone secure.</p>
+        <span class="product-price">Starting at $4.99</span>
+      </div>
+    </div>
+
+    <!-- Car Accessories -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="carholders.png" alt="Car Accessories" loading="lazy">
+      </div>
+      <div class="product-body">
+        <h3 class="product-name">Car Accessories</h3>
+        <p class="product-desc">Magnetic mounts, aux cables, and USB car chargers to keep you connected on the road.</p>
+        <span class="product-price">Starting at $7.99</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISIT CTA -->
+<section id="visit-cta">
+  <div class="visit-inner">
+    <span class="visit-eyebrow">Come See Us</span>
+    <h2 class="visit-h">All Accessories Available In Store</h2>
+    <p class="visit-p">Stop by our Chinatown location to browse our full selection in person. Walk-ins welcome — we'd love to help you find the perfect fit for your phone.</p>
+    <a href="sms:+16289990229?body=Hi%2C%20I%27d%20like%20to%20ask%20about%20accessories%20at%20GoAppleCo" class="btn-red">
+      💬 Text Us to Check Availability
+    </a>
+    <div class="visit-meta">
+      <span>Open every day &nbsp;·&nbsp; <strong>10:30 AM – 6:30 PM</strong></span>
+      <span><strong>913 Grant Ave, Chinatown, San Francisco, CA 94108</strong></span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="contact-brand-name">GoApple<span class="accent">Co</span></div>
+      <p class="contact-tagline">iPhone &amp; iPad repair specialists, proudly serving Chinatown and the San Francisco Bay Area. Ask for Fanly.</p>
+      <a href="tel:6289990229" class="contact-phone">📞 (628) 999-0229</a>
+    </div>
+    <div>
+      <div class="col-title">Hours</div>
+      <ul class="col-list">
+        <li><strong>Every day</strong> 10:30 AM – 6:30 PM</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">Location</div>
+      <ul class="col-list">
+        <li>913 Grant Ave</li>
+        <li>San Francisco, CA 94108</li>
+        <li>Chinatown District</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 GoAppleCo · 913 Grant Ave, Chinatown, San Francisco · Not affiliated with Apple Inc.</p>
+</footer>
+
+<a href="tel:6289990229" class="call-fab" aria-label="Call us">📞</a>
+
+<script>
+/* ── VIDEO FORWARD-REVERSE LOOP ── */
+(function () {
+  var video = document.getElementById('heroVideo');
+  if (!video) return;
+  var fps    = 30;
+  var step   = 1 / fps;
+  var timer  = null;
+
+  function playForward() {
+    if (timer) { clearInterval(timer); timer = null; }
+    video.play();
+  }
+
+  function reverseStep() {
+    video.currentTime = Math.max(0, video.currentTime - step);
+    if (video.currentTime <= 0) {
+      clearInterval(timer);
+      timer = null;
+      playForward();
+    }
+  }
+
+  video.addEventListener('ended', function () {
+    video.pause();
+    timer = setInterval(reverseStep, 1000 / fps);
+  });
+
+  /* ensure autoplay starts if browser deferred it */
+  video.play().catch(function () {});
+}());
+</script>
+
+<script>
+var navbar = document.getElementById('navbar');
+window.addEventListener('scroll', function () {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+document.getElementById('hamburger').addEventListener('click', function () {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+var _gtCombo = null;
+var _gtPoll = setInterval(function () {
+  var sel = document.querySelector('select.goog-te-combo');
+  if (sel) { _gtCombo = sel; clearInterval(_gtPoll); }
+}, 200);
+
+function triggerChinese() {
+  var btn = document.getElementById('zhBtn');
+  var active = btn.classList.contains('active');
+  if (active) {
+    var exp = 'expires=Thu, 01 Jan 1970 00:00:01 UTC';
+    var host = window.location.hostname;
+    document.cookie = 'googtrans=;' + exp + ';path=/';
+    if (host) {
+      document.cookie = 'googtrans=;' + exp + ';path=/;domain=' + host;
+      document.cookie = 'googtrans=;' + exp + ';path=/;domain=.' + host;
+    }
+    window.location.reload();
+    return;
+  }
+  if (_gtCombo) {
+    _gtCombo.value = 'zh-CN';
+    _gtCombo.dispatchEvent(new Event('change'));
+    btn.textContent = 'EN';
+    btn.classList.add('active');
+  } else {
+    var host = window.location.hostname;
+    document.cookie = 'googtrans=/en/zh-CN;path=/';
+    if (host) document.cookie = 'googtrans=/en/zh-CN;path=/;domain=' + host;
+    window.location.reload();
+  }
+}
+</script>
+</body>
+</html>
