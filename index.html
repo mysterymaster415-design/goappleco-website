@@ -212,7 +212,16 @@
     .section-p { font-size: 1rem; color: #475569; max-width: 520px; line-height: 1.7; }
 
     /* ── FEATURES ── */
-    #features { background: #f8fafc; }
+    #features { background: #f8fafc; position: relative; }
+    #features::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('screw.png') center center / cover no-repeat;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #features .section-inner { position: relative; z-index: 1; }
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -501,6 +510,85 @@
     .fu:nth-child(2) { transition-delay: .1s; }
     .fu:nth-child(3) { transition-delay: .2s; }
     .fu:nth-child(4) { transition-delay: .3s; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: #f8fafc; }
+    .reviews-header { text-align: center; margin-bottom: 48px; }
+    .reviews-header .section-p { margin: 0 auto; }
+    .google-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 100px; padding: 5px 14px;
+      font-size: .78rem; font-weight: 600; color: #64748b;
+      margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .google-g {
+      font-size: .85rem; font-weight: 800;
+      background: linear-gradient(135deg, #4285F4 25%, #EA4335 25% 50%, #FBBC05 50% 75%, #34A853 75%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .review-card {
+      background: #ffffff; border-radius: 16px; padding: 26px 24px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .review-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(0,0,0,.10); }
+    .review-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .reviewer-info { display: flex; flex-direction: column; gap: 3px; }
+    .reviewer-name { font-size: .95rem; font-weight: 700; color: #0f172a; }
+    .reviewer-meta { font-size: .72rem; color: #94a3b8; }
+    .reviewer-meta .local-guide { color: #0d9488; font-weight: 600; }
+    .review-google-icon {
+      font-size: .7rem; font-weight: 800; flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff;
+    }
+    .review-stars { font-size: 1.05rem; letter-spacing: 1px; color: #f59e0b; line-height: 1; }
+    .review-text { font-size: .875rem; color: #475569; line-height: 1.7; flex: 1; }
+    .reviews-foot {
+      text-align: center; margin-top: 36px;
+      font-size: .82rem; color: #94a3b8;
+    }
+    .reviews-foot a { color: #0d9488; font-weight: 600; transition: color .2s; }
+    .reviews-foot a:hover { color: #0f766e; }
+
+    /* ── MAP ── */
+    #map-section { background: #f8fafc; padding: 0 24px 80px; }
+    .map-inner { max-width: 1200px; margin: 0 auto; }
+    .map-frame-wrap {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    }
+    .map-frame-wrap iframe { display: block; width: 100%; height: 420px; border: none; }
+    .map-address-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      background: #ffffff; border: 1px solid #e2e8f0;
+      border-top: none; border-radius: 0 0 16px 16px;
+      padding: 14px 20px;
+    }
+    .map-address-text { font-size: .875rem; color: #475569; display: flex; align-items: center; gap: 8px; }
+    .map-address-text strong { color: #0f172a; }
+    .map-directions-btn {
+      background: #0d9488; color: #fff;
+      padding: 8px 18px; border-radius: 7px;
+      font-size: .82rem; font-weight: 700;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .map-directions-btn:hover { background: #0f766e; transform: translateY(-1px); color: #fff; }
+    @media (max-width: 540px) { .map-frame-wrap iframe { height: 300px; } }
   </style>
 </head>
 <body>
@@ -766,6 +854,95 @@
     </div>
   </div>
 </section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="reviews-header fu">
+      <span class="eyebrow">Customer Reviews</span>
+      <h2 class="section-h2">What Our Customers Say</h2>
+      <p class="section-p">Real reviews from real customers on Google.</p>
+    </div>
+    <div class="reviews-grid">
+
+      <div class="review-card fu">
+        <div class="review-card-top">
+          <div class="reviewer-info">
+            <div class="reviewer-name">Kuan-Hsuen Lee</div>
+            <div class="reviewer-meta">13 reviews</div>
+          </div>
+          <div class="review-google-icon"><span class="google-g">G</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I love the great iPhone cases to choose from!"</p>
+      </div>
+
+      <div class="review-card fu">
+        <div class="review-card-top">
+          <div class="reviewer-info">
+            <div class="reviewer-name">William Bu</div>
+            <div class="reviewer-meta"><span class="local-guide">· Local Guide</span> · 307 reviews</div>
+          </div>
+          <div class="review-google-icon"><span class="google-g">G</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This is my favorite place to get a phone screen protector."</p>
+      </div>
+
+      <div class="review-card fu">
+        <div class="review-card-top">
+          <div class="reviewer-info">
+            <div class="reviewer-name">Ming</div>
+            <div class="reviewer-meta">6 reviews</div>
+          </div>
+          <div class="review-google-icon"><span class="google-g">G</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Nice service and quickly."</p>
+      </div>
+
+      <div class="review-card fu">
+        <div class="review-card-top">
+          <div class="reviewer-info">
+            <div class="reviewer-name">Mohammad Elham Tokhay</div>
+            <div class="reviewer-meta"><span class="local-guide">· Local Guide</span> · 9 reviews</div>
+          </div>
+          <div class="review-google-icon"><span class="google-g">G</span></div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This best place to fix you phone. Different types of phone cases, screen protectors, fully charged portable chargers, high quality speakers with good price, international adapters, prepaid SIM card."</p>
+      </div>
+
+    </div>
+    <p class="reviews-foot">
+      All reviews via <a href="https://www.google.com/maps/search/goappleco+chinatown+san+francisco" target="_blank" rel="noopener">Google Maps</a> · 5.0 ★ rating
+    </p>
+  </div>
+</section>
+
+<!-- MAP -->
+<div id="map-section">
+  <div class="map-inner">
+    <div class="map-frame-wrap">
+      <iframe
+        src="https://maps.google.com/maps?q=913+Grant+Ave,+San+Francisco,+CA+94108&t=&z=17&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="GoAppleCo location — 913 Grant Ave, San Francisco">
+      </iframe>
+      <div class="map-address-bar">
+        <div class="map-address-text">
+          📍 <span><strong>GoAppleCo</strong> · 913 Grant Ave, Chinatown, San Francisco, CA 94108</span>
+        </div>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=913+Grant+Ave,+San+Francisco,+CA+94108"
+           target="_blank" rel="noopener" class="map-directions-btn">
+          Get Directions →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer>
   <p>© 2025 GoAppleCo · 913 Grant Ave, Chinatown, San Francisco · Prices subject to change · Not affiliated with Apple Inc.</p>
